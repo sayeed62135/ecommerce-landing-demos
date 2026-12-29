@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হাই-কনভার্টিং বাংলা ই-কমার্স ল্যান্ডিং পেজ স্যাম্পল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Hind Siliguri", system-ui, sans-serif;
+      background:
+        radial-gradient(700px 420px at 14% 10%, rgba(234, 88, 12, 0.16), transparent 60%),
+        radial-gradient(700px 420px at 86% 12%, rgba(240, 180, 60, 0.15), transparent 60%),
+        #090d16;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 46px 20px 64px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .hero { text-align: center; margin-bottom: 42px; }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      background: rgba(240, 180, 60, 0.12);
+      border: 1px solid rgba(240, 180, 60, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-family: "Noto Serif Bengali", serif; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.24; margin-bottom: 10px; }
+    .hero p { color: #94a3b8; font-size: 16px; max-width: 650px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.24); box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48); }
+    .collage {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 4px;
+      height: 240px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #090d16;
+    }
+    .collage img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+    .collage-side { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; height: 100%; min-height: 0; }
+    .body { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .tag.green { background: rgba(21, 98, 65, 0.35); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.3); }
+    .tag.gold { background: rgba(200, 126, 22, 0.25); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.3); }
+    h2 { font-family: "Noto Serif Bengali", serif; font-size: 22px; color: #fff; }
+    .body p { font-size: 14.5px; color: #cbd5e1; }
+    .specs { list-style: none; display: grid; gap: 6px; margin: 4px 0 10px; flex: 1; font-size: 13.5px; color: #94a3b8; }
+    .cta { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
+    .cta.orange { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+    .cta.gold { background: linear-gradient(135deg, #f0b43c, #c87e16); color: #120b06; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">BANGLADESH HIGH-CONVERSION E-COMMERCE DEMOS</div>
+      <h1>বাংলাদেশের সেরা মানের ল্যান্ডিং পেজ স্যাম্পল</h1>
+      <p>মাল্টি-ফটো গ্যালারি, স্মুথ স্ক্রল এনিমেশন, ট্রাস্ট-বিল্ডিং স্টোরিটেলিং এবং ফাস্ট ওয়ান-পেজ চেকআউটসহ দুটি সম্পূর্ণ ভিন্ন স্টাইলের ডেমো।</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="collage">
+          <img src="assets/m-hero-main.jpg" alt="আম্বা এগ্রো" />
+          <div class="collage-side">
+            <img src="assets/m-farmer.jpg" alt="বাগান থেকে সংগ্রহ" />
+            <img src="assets/m-packing.jpg" alt="কাঠের ক্রেট প্যাকিং" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag green">স্যাম্পল ০১ • এগ্রো ও মৌসুমি ফল</span>
+          <h2>আম্বা এগ্রো — চাঁপাইয়ের তাজা কাঁচা-মিষ্টি আম</h2>
+          <p>৪-ছবির ইন্টারঅ্যাক্টিভ গ্যালারি, লাইভ ব্যাচ কাউন্টডাউন, বাজারের আম বনাম বাগানের আম তুলনা, ৪-ধাপের ফটো প্রসেস, ভিডিও প্রিভিউ ও রিভিউ মার্কুই।</p>
+          <ul class="specs">
+            <li>✔ স্মুথ স্ক্রল রিভিল, বাটন শিমার ও লাইভ অর্ডার টোস্ট</li>
+            <li>✔ কাস্টম জেলা ড্রপডাউন + প্যাকেজ কোয়ান্টিটি (+/-) ও BDT হিসাব</li>
+            <li>✔ কুরিয়ার ট্রাস্ট ব্যাজ ও নেটিভ মোবাইল বটম-শিট চেকআউট</li>
+          </ul>
+          <a href="mango-landing/index.html" class="cta orange">লাইভ ডেমো দেখুন →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="collage">
+          <img src="assets/h-hero-jar.jpg" alt="মৌ-আর্টিসান" />
+          <div class="collage-side">
+            <img src="assets/h-ghee-jar.jpg" alt="মাটির হাঁড়িতে দেশি ঘি" />
+            <img src="assets/h-beekeeper.jpg" alt="সুন্দরবনের মৌয়াল" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag gold">স্যাম্পল ০২ • প্রিমিয়াম অর্গানিক ফুড</span>
+          <h2>মৌ-আর্টিসান — সুন্দরবনের খাঁটি মধু ও ঘি</h2>
+          <p>ডার্ক লাক্সারি হিরো গ্যালারি, স্ক্রলিং পিউরিটি টিকার, ৪-ট্যাব ফটো-সিঙ্কড বিশুদ্ধতা ল্যাব, ফটো-ব্যাকড ক্রেতা রিভিউ ও অটো ফ্রি-ডেলিভারি কম্বো চেকআউট।</p>
+          <ul class="specs">
+            <li>✔ ট্যাব বদলালেই ছবি ও ল্যাব টেস্ট স্মুথলি ক্রসফেড হয়</li>
+            <li>✔ ১ কেজি প্যাকে অটো ফ্রি ডেলিভারি ক্যালকুলেশন</li>
+            <li>✔ ১০০% রেসপন্সিভ ডেস্কটপ + মোবাইল স্টিকি অর্ডার ডক</li>
+          </ul>
+          <a href="honey-ghee-landing/index.html" class="cta gold">লাইভ ডেমো দেখুন →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

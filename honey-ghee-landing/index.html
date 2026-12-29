@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>মৌ-আর্টিসান — সুন্দরবনের খাঁটি কাঁচা মধু ও হাতে বানানো গাওয়া ঘি</title>
+  <meta name="description" content="মৌয়ালদের সংগ্রহ করা সুন্দরবনের খলিসা ফুলের ১০০% খাঁটি মধু ও দেশি গরুর দুধের গাওয়া ঘি। ল্যাব-টেস্টেড বিশুদ্ধতা ও ক্যাশ অন ডেলিভারি।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #120b06;
+      --espresso-2: #1f130a;
+      --amber-700: #a6640d;
+      --amber-600: #c87e16;
+      --amber-400: #f0b43c;
+      --amber-200: #fbe6b8;
+      --amber-50: #fef9ee;
+      --ivory: #f9f4ea;
+      --paper: #ffffff;
+      --ink: #1e140c;
+      --ink-soft: #5c4b3b;
+      --ink-muted: #86725f;
+      --bronze: rgba(200, 126, 22, 0.24);
+      --dark-border: rgba(240, 180, 60, 0.2);
+      --danger: #dc2626;
+      --field-h: 42px;
+      --shadow-lux: 0 24px 60px rgba(18, 11, 6, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+    /* Animations */
+    @keyframes shimmerGold {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .bump { animation: popScale 0.28s ease; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: 0.08s; }
+    .rd2 { transition-delay: 0.16s; }
+    .rd3 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: 0.01ms !important; }
+    }
+
+    /* Sticky Dark Luxury Nav */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 11, 6, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .nav-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--amber-400), var(--amber-700));
+      color: var(--espresso);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(200, 126, 22, 0.35);
+    }
+    .brand strong { display: block; font-family: "Noto Serif Bengali", serif; font-size: 19px; line-height: 1.1; }
+    .brand small { display: block; font-size: 11.5px; color: var(--amber-200); }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #e7d8c5; font-size: 14.5px; font-weight: 500; transition: color 0.16s; }
+    .nav-links a:hover { color: var(--amber-400); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .dark-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--dark-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--amber-200);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .dark-call:hover { border-color: var(--amber-400); }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--amber-400) 0%, var(--amber-600) 100%);
+      color: var(--espresso);
+      padding: 14px 26px;
+      border-radius: 13px;
+      font-size: 16px;
+      box-shadow: 0 12px 28px rgba(200, 126, 22, 0.36);
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: shimmerGold 3.4s infinite;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(200, 126, 22, 0.48); }
+    .btn-dark-out {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--amber-200);
+      border: 1.5px solid var(--dark-border);
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-size: 15px;
+    }
+    .btn-dark-out:hover { border-color: var(--amber-400); background: rgba(240, 180, 60, 0.1); }
+    .btn-sm { padding: 9px 17px; font-size: 14px; border-radius: 10px; }
+
+    /* HERO: Dark Luxury Split + Interactive 4-Photo Gallery */
+    .hero-shell {
+      background:
+        radial-gradient(640px 440px at 80% 24%, rgba(240, 180, 60, 0.18), transparent 62%),
+        radial-gradient(520px 380px at 14% 82%, rgba(166, 100, 13, 0.14), transparent 64%),
+        linear-gradient(160deg, var(--espresso) 0%, var(--espresso-2) 64%, #29180b 100%);
+      color: #fdf8ec;
+      padding: 40px 0 60px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-grid > *,
+    .purity-split > *,
+    .benefit-grid > *,
+    .review-grid > *,
+    .combo-grid > *,
+    .checkout-grid > *,
+    .footer-grid > * { min-width: 0; }
+
+    .lux-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(240, 180, 60, 0.12);
+      border: 1px solid rgba(240, 180, 60, 0.36);
+      color: var(--amber-200);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero-shell h1 {
+      font-family: "Noto Serif Bengali", serif;
+      font-size: clamp(30px, 4.2vw, 50px);
+      line-height: 1.18;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero-shell h1 span { color: var(--amber-400); }
+    .hero-desc { font-size: 16px; color: #e2d3bf; max-width: 520px; margin-bottom: 24px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--dark-border);
+    }
+    .hkpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .hkpi strong { display: block; font-size: 20px; color: var(--amber-400); line-height: 1.2; }
+    .hkpi span { font-size: 12px; color: #d8c7b2; }
+
+    /* Hero 4-Photo Gallery */
+    .lux-gallery {
+      background: linear-gradient(155deg, rgba(240, 180, 60, 0.24), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(240, 180, 60, 0.34);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+    }
+    .lux-main {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.5;
+      background: #0a0603;
+    }
+    .lux-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease, opacity 0.28s ease;
+    }
+    .lux-main:hover img { transform: scale(1.04); }
+    .lux-main img.fading { opacity: 0.25; }
+    .seal-float {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(18, 11, 6, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(240, 180, 60, 0.42);
+      border-radius: 14px;
+      padding: 10px 14px;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    .seal-float strong { display: block; font-size: 14px; color: #fff; line-height: 1.2; }
+    .seal-float span { font-size: 12px; color: var(--amber-200); }
+
+    .lux-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .lthumb {
+      border: 2px solid transparent;
+      border-radius: 11px;
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      opacity: 0.65;
+      transition: all 0.18s;
+      background: #000;
+    }
+    .lthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lthumb:hover { opacity: 1; transform: translateY(-2px); }
+    .lthumb.active { border-color: var(--amber-400); opacity: 1; }
+
+    /* Scrolling Purity Ticker */
+    .ticker-bar {
+      background: var(--amber-400);
+      color: var(--espresso);
+      overflow: hidden;
+      padding: 11px 0;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: tickerMove 24s linear infinite;
+    }
+
+    /* Sections */
+    section.sec { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 670px; margin: 0 auto 36px; }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-700);
+      background: var(--amber-200);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { font-family: "Noto Serif Bengali", serif; font-size: clamp(24px, 3.2vw, 35px); color: var(--espresso); line-height: 1.24; margin-bottom: 8px; }
+    .sec-head p { color: var(--ink-soft); font-size: 15.5px; }
+
+    /* Interactive 4-Tab Photo-Synced Purity Lab */
+    .lab-card {
+      background: var(--paper);
+      border: 1px solid var(--bronze);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-lux);
+    }
+    .purity-split { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 34px; align-items: center; }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tab-btn {
+      border: 1px solid var(--bronze);
+      background: var(--ivory);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--espresso); color: var(--amber-200); border-color: var(--espresso); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: popScale 0.25s ease; }
+    .tab-pane h3 { font-family: "Noto Serif Bengali", serif; font-size: 23px; color: var(--espresso); margin-bottom: 10px; }
+    .tab-pane p { font-size: 15px; color: var(--ink-soft); margin-bottom: 16px; }
+    .lab-points { list-style: none; display: grid; gap: 9px; }
+    .lab-points li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--ivory);
+      border: 1px solid var(--bronze);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14.2px;
+    }
+    .lab-points svg { color: var(--amber-600); flex-shrink: 0; margin-top: 3px; }
+    .lab-photo {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--bronze);
+      aspect-ratio: 4 / 3.5;
+      background: #110b06;
+    }
+    .lab-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.28s ease; }
+    .lab-photo img.fading { opacity: 0.2; }
+    .lab-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(18, 11, 6, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--amber-200);
+      border: 1px solid rgba(240, 180, 60, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Health Benefits 4-Card Grid */
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .b-card {
+      background: var(--paper);
+      border: 1px solid var(--bronze);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .b-card:hover { transform: translateY(-4px); border-color: var(--amber-600); box-shadow: 0 14px 30px rgba(18, 11, 6, 0.08); }
+    .b-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--amber-50);
+      border: 1px solid var(--bronze);
+      color: var(--amber-700);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .b-card h3 { font-size: 16.5px; color: var(--espresso); margin-bottom: 6px; }
+    .b-card p { font-size: 13.8px; color: var(--ink-soft); }
+
+    /* Photo-Backed Reviews */
+    .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .r-card {
+      background: var(--paper);
+      border: 1px solid var(--bronze);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+    .r-card:hover { transform: translateY(-4px); }
+    .r-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .r-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .r-stars { color: var(--amber-600); font-size: 14px; letter-spacing: 1px; margin-bottom: 6px; }
+    .r-body p { font-size: 14.5px; color: var(--ink); }
+    .r-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bronze); padding-top: 10px; font-size: 13px; }
+    .r-foot strong { color: var(--espresso); }
+    .v-badge { background: var(--amber-50); color: var(--amber-700); border: 1px solid var(--bronze); padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+
+    /* Checkout */
+    .order-shell {
+      background: var(--paper);
+      border: 1.5px solid var(--bronze);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lux);
+      overflow: hidden;
+    }
+    .order-head {
+      background: linear-gradient(135deg, var(--espresso) 0%, #2b190d 100%);
+      color: #fff;
+      padding: 26px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .order-head h2 { font-family: "Noto Serif Bengali", serif; font-size: clamp(21px, 2.8vw, 28px); color: var(--amber-200); }
+    .order-head p { font-size: 14px; color: #dccab3; margin-top: 3px; }
+    .order-body { padding: 28px 30px 34px; }
+
+    .step-h { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--espresso); margin-bottom: 14px; }
+    .step-c { width: 26px; height: 26px; border-radius: 8px; background: var(--espresso); color: var(--amber-400); display: inline-grid; place-items: center; font-size: 13px; }
+
+    .combo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 30px; }
+    .combo-card {
+      position: relative;
+      border: 1.5px solid var(--bronze);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+    .combo-card:hover { border-color: var(--amber-600); transform: translateY(-2px); }
+    .combo-card.active { border-color: var(--amber-600); background: var(--amber-50); box-shadow: 0 0 0 3px rgba(200, 126, 22, 0.16); }
+    .c-flag { position: absolute; top: -11px; right: 12px; background: var(--espresso); color: var(--amber-400); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    .c-flag.free { background: #15803d; color: #fff; }
+    .c-top { display: flex; align-items: center; gap: 11px; }
+    .c-top img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; border: 1px solid var(--bronze); flex-shrink: 0; }
+    .c-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--bronze); margin-left: auto; display: grid; place-items: center; flex-shrink: 0; }
+    .combo-card.active .c-radio { border-color: var(--amber-600); background: var(--amber-600); }
+    .combo-card.active .c-radio::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+    .c-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--bronze); padding-top: 10px; }
+    .c-price strong { display: block; font-size: 18px; color: var(--espresso); line-height: 1.15; }
+    .c-price del { font-size: 12px; color: var(--ink-muted); }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--bronze); border-radius: 10px; background: #fff; overflow: hidden; }
+    .step-btn { width: 32px; height: 32px; border: none; background: transparent; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .step-btn:hover { background: var(--amber-50); }
+    .step-val { min-width: 28px; text-align: center; font-weight: 700; font-size: 14px; }
+
+    .checkout-grid { display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 30px; align-items: start; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13.8px; font-weight: 600; color: var(--espresso); margin-bottom: 6px; }
+    .field label span { color: var(--danger); }
+    .field input, .field textarea {
+      width: 100%;
+      height: var(--field-h);
+      border: 1.5px solid #d6c5ae;
+      border-radius: 10px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #fff;
+    }
+    .field textarea { height: auto; min-height: 76px; padding: 10px 13px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--amber-600); box-shadow: 0 0 0 3px rgba(200, 126, 22, 0.18); }
+    .err { display: none; color: var(--danger); font-size: 12.5px; margin-top: 4px; }
+    .field.invalid input, .field.invalid textarea, .field.invalid .dd-trigger { border-color: var(--danger); }
+    .field.invalid .err { display: block; }
+
+    /* Portaled Dropdown */
+    .dd-trigger {
+      width: 100%;
+      height: var(--field-h);
+      border: 1.5px solid #d6c5ae;
+      border-radius: 10px;
+      background: #fff;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .dd-trigger.open { border-color: var(--amber-600); box-shadow: 0 0 0 3px rgba(200, 126, 22, 0.18); }
+    .dd-trigger svg { transition: transform 0.18s; color: var(--ink-muted); }
+    .dd-trigger.open svg { transform: rotate(180deg); }
+    .dd-portal {
+      position: fixed;
+      z-index: 9999;
+      background: #fff;
+      border: 1px solid #d6c5ae;
+      border-radius: 14px;
+      box-shadow: 0 18px 44px rgba(18, 11, 6, 0.22);
+      padding: 8px;
+      display: none;
+    }
+    .dd-portal.open { display: block; }
+    .dd-search { width: 100%; height: 36px; border: 1px solid var(--bronze); border-radius: 8px; padding: 0 10px; font-family: inherit; font-size: 14px; background: var(--ivory); margin-bottom: 6px; }
+    .dd-list { max-height: 210px; overflow-y: auto; display: grid; gap: 2px; }
+    .dd-opt { border: none; background: transparent; width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; font-family: inherit; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; }
+    .dd-opt:hover { background: var(--amber-50); }
+    .dd-opt.selected { background: var(--espresso); color: var(--amber-200); font-weight: 700; }
+
+    .zone-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .zone-btn { border: 1.5px solid #d6c5ae; border-radius: 12px; padding: 11px 14px; background: #fff; cursor: pointer; display: flex; justify-content: space-between; font-family: inherit; font-size: 14px; font-weight: 600; }
+    .zone-btn.active { border-color: var(--amber-600); background: var(--amber-50); }
+    .zone-btn strong { color: var(--amber-700); }
+
+    .summary-card { background: var(--ivory); border: 1px solid var(--bronze); border-radius: 20px; padding: 22px; position: sticky; top: 84px; }
+    .summary-card h3 { font-family: "Noto Serif Bengali", serif; font-size: 18px; color: var(--espresso); padding-bottom: 12px; border-bottom: 1px solid var(--bronze); margin-bottom: 14px; }
+    .srow { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; color: var(--ink-soft); margin-bottom: 10px; }
+    .srow strong { color: var(--espresso); white-space: nowrap; }
+    .stotal { display: flex; justify-content: space-between; border-top: 2px dashed var(--bronze); padding-top: 13px; margin-top: 10px; font-size: 20px; font-weight: 800; color: var(--espresso); }
+    .courier-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 14px; }
+    .c-pill { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); background: #fff; border: 1px solid var(--bronze); padding: 4px 9px; border-radius: 7px; }
+
+    /* Smooth Grid-Row FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item { background: var(--paper); border: 1px solid var(--bronze); border-radius: 16px; overflow: hidden; }
+    .faq-btn { width: 100%; background: none; border: none; padding: 17px 20px; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--espresso); display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
+    .faq-btn svg { transition: transform 0.25s ease; color: var(--amber-600); flex-shrink: 0; }
+    .faq-item.open .faq-btn svg { transform: rotate(45deg); }
+    .faq-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq-item.open .faq-collapse { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-inner p { padding: 0 20px 18px; font-size: 14.5px; color: var(--ink-soft); }
+
+    footer { background: var(--espresso); color: #dccab3; padding: 44px 0 28px; border-top: 1px solid var(--dark-border); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--dark-border); }
+    footer h4 { color: var(--amber-200); font-size: 15.5px; margin-bottom: 10px; }
+    footer p, footer a { font-size: 13.8px; color: #dccab3; text-decoration: none; display: block; margin-bottom: 6px; }
+    .footer-end { padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #9c866e; }
+
+    .wa-fab { position: fixed; right: 18px; bottom: 20px; z-index: 48; display: inline-flex; align-items: center; gap: 8px; background: #15803d; color: #fff; padding: 11px 16px; border-radius: 999px; font-size: 13.8px; font-weight: 700; text-decoration: none; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.22); }
+    .mobile-dock { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; background: rgba(18, 11, 6, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--dark-border); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; color: #fff; }
+    .mobile-dock small { display: block; font-size: 11.5px; color: #dccab3; }
+    .mobile-dock strong { display: block; font-size: 18px; color: var(--amber-400); }
+
+    .sheet-bg { position: fixed; inset: 0; z-index: 1000; background: rgba(18, 11, 6, 0.72); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .sheet-bg.open { display: flex; }
+    .sheet-box { background: #fff; border-radius: 24px; max-width: 450px; width: 100%; padding: 26px 24px; text-align: center; }
+    .sheet-handle { display: none; width: 42px; height: 5px; border-radius: 999px; background: #d6c5ae; margin: 0 auto 14px; }
+    .sheet-info { text-align: left; background: var(--ivory); border: 1px solid var(--bronze); border-radius: 14px; padding: 14px 16px; font-size: 13.8px; margin: 14px 0 18px; line-height: 1.75; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .purity-split, .review-grid, .combo-grid, .checkout-grid, .footer-grid { grid-template-columns: 1fr; }
+      .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .container { padding: 0 14px; }
+      .nav-inner { height: 54px; }
+      .brand-icon { width: 34px; height: 34px; border-radius: 10px; }
+      .brand strong { font-size: 16.5px; }
+      .brand small { font-size: 10.5px; }
+      .dark-call span { display: none; }
+      .dark-call { width: 34px; height: 34px; padding: 0; justify-content: center; }
+      .btn-sm { padding: 8px 13px; font-size: 13px; }
+
+      .hero-shell { padding: 16px 0 28px; }
+      .hero-grid { gap: 18px; }
+      .lux-pill { font-size: 11.5px; padding: 4px 11px; margin-bottom: 10px; }
+      .hero-shell h1 { font-size: 25px; line-height: 1.22; margin-bottom: 8px; }
+      .hero-desc { font-size: 13.8px; line-height: 1.55; margin-bottom: 14px; }
+      .hero-cta-row { gap: 8px; margin-bottom: 16px; }
+      .btn-gold { padding: 11px 18px; font-size: 14.5px; border-radius: 11px; }
+      .btn-dark-out { padding: 10px 14px; font-size: 13.5px; border-radius: 11px; }
+      .hero-kpis { gap: 7px; padding-top: 14px; }
+      .hkpi { padding: 8px 9px; border-radius: 10px; }
+      .hkpi strong { font-size: 15px; }
+      .hkpi span { font-size: 10.8px; }
+
+      .lux-gallery { padding: 9px; border-radius: 18px; }
+      .lux-main { aspect-ratio: 16 / 10.5; border-radius: 13px; }
+      .seal-float { left: 8px; bottom: 8px; padding: 7px 10px; border-radius: 10px; }
+      .seal-float strong { font-size: 12.5px; }
+      .seal-float span { font-size: 10.5px; }
+      .lux-thumbs { gap: 6px; margin-top: 8px; }
+      .lthumb { border-radius: 8px; aspect-ratio: 16 / 10; }
+
+      .ticker-bar { padding: 8px 0; font-size: 12.5px; }
+
+      section.sec { padding: 28px 0; }
+      .sec-head { margin-bottom: 18px; }
+      .sec-head h2 { font-size: 21px; margin-bottom: 5px; }
+      .sec-head p { font-size: 13.5px; }
+
+      .lab-card { padding: 14px; border-radius: 18px; }
+      .purity-split { gap: 16px; }
+      .tab-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; gap: 6px; -webkit-overflow-scrolling: touch; }
+      .tab-btn { white-space: nowrap; flex-shrink: 0; padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+      .tab-pane h3 { font-size: 18px; margin-bottom: 6px; }
+      .tab-pane p { font-size: 13.5px; margin-bottom: 10px; }
+      .lab-points li { padding: 8px 10px; font-size: 12.8px; border-radius: 10px; }
+      .lab-photo { aspect-ratio: 16 / 10; border-radius: 14px; }
+      .lab-caption { left: 10px; right: 10px; bottom: 10px; padding: 7px 10px; font-size: 11.8px; }
+
+      .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .b-card { padding: 13px; border-radius: 14px; }
+      .b-ico { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 8px; }
+      .b-ico svg { width: 17px; height: 17px; }
+      .b-card h3 { font-size: 14px; margin-bottom: 3px; line-height: 1.3; }
+      .b-card p { font-size: 12px; line-height: 1.45; }
+
+      /* Horizontal swipeable review cards on mobile instead of 3 tall vertical towers */
+      .review-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .r-card { flex: 0 0 265px; scroll-snap-align: start; border-radius: 16px; }
+      .r-photo { aspect-ratio: 16 / 8.5; }
+      .r-body { padding: 12px 13px 14px; gap: 8px; }
+      .r-body p { font-size: 13px; line-height: 1.5; }
+      .r-foot { font-size: 12px; padding-top: 8px; }
+
+      .order-shell { border-radius: 20px; }
+      .order-head { padding: 16px; }
+      .order-head h2 { font-size: 18.5px; }
+      .order-head p { font-size: 12.5px; }
+      .order-body { padding: 16px 14px 20px; }
+      .step-h { font-size: 14.5px; margin-bottom: 10px; }
+      .combo-grid { gap: 10px; margin-bottom: 20px; }
+      .combo-card { padding: 12px; border-radius: 14px; gap: 8px; }
+      .c-top img { width: 44px; height: 44px; border-radius: 9px; }
+      .c-price strong { font-size: 16px; }
+      .step-btn { width: 28px; height: 28px; }
+      .checkout-grid { gap: 18px; }
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .field { margin-bottom: 12px; }
+      .field label { font-size: 13px; margin-bottom: 4px; }
+      .field input, .field textarea, .dd-trigger { font-size: 16px; }
+      .summary-card { padding: 16px; border-radius: 16px; }
+      .summary-card h3 { font-size: 16px; padding-bottom: 8px; margin-bottom: 10px; }
+      .srow { font-size: 13.5px; margin-bottom: 7px; }
+      .stotal { font-size: 17.5px; padding-top: 10px; }
+
+      .faq-btn { padding: 13px 15px; font-size: 14px; }
+      .faq-inner p { padding: 0 15px 13px; font-size: 13px; }
+
+      footer { padding: 26px 0 20px; }
+      .footer-grid { gap: 16px; padding-bottom: 16px; }
+      footer h4 { font-size: 14px; margin-bottom: 6px; }
+      footer p, footer a { font-size: 12.5px; margin-bottom: 4px; }
+
+      .mobile-dock { display: flex; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); }
+      .mobile-dock strong { font-size: 16.5px; }
+      .wa-fab { bottom: 72px; right: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; }
+      .wa-fab span { display: none; }
+      body { padding-bottom: 64px; }
+      .sheet-bg { align-items: flex-end; padding: 0; }
+      .sheet-box { border-radius: 22px 22px 0 0; max-width: 100%; padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); }
+      .sheet-handle { display: block; }
+    }
+    @media (max-width: 400px) {
+      .zone-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2"/><polygon points="12 7 16 9.3 16 14.7 12 17 8 14.7 8 9.3 12 7"/></svg>
+        </span>
+        <span><strong>মৌ-আর্টিসান</strong><small>সুন্দরবন খাঁটি ভান্ডার</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#purity">বিশুদ্ধতা পরীক্ষা</a></li>
+        <li><a href="#benefits">উপকারিতা</a></li>
+        <li><a href="#reviews">ক্রেতার রিভিউ</a></li>
+        <li><a href="#faq">প্রশ্নোত্তর</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="tel:01700000000" class="dark-call" aria-label="কল করুন">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>01700-000000</span>
+        </a>
+        <a href="#order" class="btn btn-gold btn-sm">অর্ডার করুন</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-shell">
+    <div class="container hero-grid">
+      <div class="reveal in">
+        <div class="lux-pill">সুন্দরবন কালেকশন • ল্যাব-টেস্টেড ব্যাচ #SB-26</div>
+        <h1>সুন্দরবনের <span>খাঁটি কাঁচা মধু</span> ও হাতে বানানো গাওয়া ঘি</h1>
+        <p class="hero-desc">
+          কোনো চিনি, গ্লুকোজ বা কৃত্রিম ঘ্রাণ ছাড়াই অভিজ্ঞ মৌয়ালদের সংগ্রহ করা খলিসা ফুলের মধু এবং গ্রামীণ খাঁটি গরুর দুধের সরের দানাদার ঘি।
+        </p>
+        <div class="hero-cta-row">
+          <a href="#order" class="btn btn-gold">
+            <span>কম্বো অফার অর্ডার করুন</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#purity" class="btn btn-dark-out">বিশুদ্ধতা যাচাই দেখুন</a>
+        </div>
+        <div class="hero-kpis">
+          <div class="hkpi"><strong class="tnum">৩,৫৪০+</strong><span>নিয়মিত পরিবার</span></div>
+          <div class="hkpi"><strong class="tnum">১০০%</strong><span>র' ও আনফিল্টার্ড</span></div>
+          <div class="hkpi"><strong class="tnum">৭ দিন</strong><span>মানি-ব্যাক গ্যারান্টি</span></div>
+        </div>
+      </div>
+
+      <div class="lux-gallery reveal in rd1">
+        <div class="lux-main">
+          <img src="../assets/h-hero-jar.jpg" id="lux-hero-img" alt="সুন্দরবনের খাঁটি মধু ও মৌচাক" />
+          <div class="seal-float">
+            <strong>ল্যাব-ভেরিফাইড বিশুদ্ধতা</strong>
+            <span class="tnum">আর্দ্রতা &lt; ২০% • শূন্য চিনি</span>
+          </div>
+        </div>
+        <div class="lux-thumbs" id="lux-thumbs">
+          <button type="button" class="lthumb active" data-src="../assets/h-hero-jar.jpg"><img src="../assets/h-hero-jar.jpg" alt="মধুর জার ও মৌচাক" /></button>
+          <button type="button" class="lthumb" data-src="../assets/h-ghee-jar.jpg"><img src="../assets/h-ghee-jar.jpg" alt="মাটির হাঁড়িতে দেশি ঘি" /></button>
+          <button type="button" class="lthumb" data-src="../assets/h-dipper.jpg"><img src="../assets/h-dipper.jpg" alt="খাঁটি মধু ডিপার" /></button>
+          <button type="button" class="lthumb" data-src="../assets/h-honeycomb.jpg"><img src="../assets/h-honeycomb.jpg" alt="প্রাকৃতিক মৌচাক" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Scrolling Purity Ticker -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span>BSTI মানদণ্ডে পরীক্ষিত</span><span>•</span>
+      <span>১০০% চিনি ও কেমিক্যালমুক্ত</span><span>•</span>
+      <span>ফুড-গ্রেড গ্লাস জার প্যাকেজিং</span><span>•</span>
+      <span>১ কেজি প্যাকে ফ্রি হোম ডেলিভারি</span><span>•</span>
+      <span>৭ দিনের মানি-ব্যাক গ্যারান্টি</span><span>•</span>
+      <span>BSTI মানদণ্ডে পরীক্ষিত</span><span>•</span>
+      <span>১০০% চিনি ও কেমিক্যালমুক্ত</span><span>•</span>
+      <span>ফুড-গ্রেড গ্লাস জার প্যাকেজিং</span><span>•</span>
+      <span>১ কেজি প্যাকে ফ্রি হোম ডেলিভারি</span><span>•</span>
+      <span>৭ দিনের মানি-ব্যাক গ্যারান্টি</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Interactive 4-Tab Photo-Synced Purity Lab -->
+    <section class="sec" id="purity">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">ঘরে বসেই যাচাই করুন</span>
+          <h2>খাঁটি মধু ও ঘি চেনার ৪টি সহজ পরীক্ষা</h2>
+          <p>প্রতিটি ট্যাবে ক্লিক করে ছবি ও মানদণ্ড দেখে নিন — ডেলিভারিম্যানের সামনেই যাচাই করার সুযোগ।</p>
+        </div>
+
+        <div class="lab-card reveal">
+          <div class="purity-split">
+            <div>
+              <div class="tab-row" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="p1" data-img="../assets/h-dipper.jpg" data-cap="পানির পরীক্ষা • ব্যাচ #SB-26">০১. পানির পরীক্ষা</button>
+                <button type="button" class="tab-btn" data-tab="p2" data-img="../assets/h-beekeeper.jpg" data-cap="সরাসরি সুন্দরবনের মৌয়ালদের সংগ্রহ">০২. মৌয়াল ও ঘ্রাণ</button>
+                <button type="button" class="tab-btn" data-tab="p3" data-img="../assets/h-ghee-making.jpg" data-cap="চুলায় তৈরি খাঁটি গাওয়া ঘি">০৩. দানাদার ঘি</button>
+                <button type="button" class="tab-btn" data-tab="p4" data-img="../assets/h-sundarban.jpg" data-cap="সুন্দরবন উৎস • ব্যাচ #SB-26">০৪. ল্যাব রিপোর্ট</button>
+              </div>
+
+              <div class="tab-pane active" id="p1">
+                <h3>স্বচ্ছ পানিতে তলানিতে জমা হয়</h3>
+                <p>এক গ্লাস সাধারণ পানিতে আধা চামচ সুন্দরবনের খলিসা মধু ঢাললে তা সাথে সাথে গলে না গিয়ে গ্লাসের নিচে জমা হয়।</p>
+                <ul class="lab-points">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>কোনো বাড়তি চিনি বা গ্লুকোজ সিরাপ নেই</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>ঠান্ডায় প্রাকৃতিকভাবে হালকা জমে যাওয়া খাঁটি মধুর লক্ষণ</span></li>
+                </ul>
+              </div>
+
+              <div class="tab-pane" id="p2">
+                <h3>বুনো ফুলের স্নিগ্ধ ঘ্রাণ ও হালকা ফেনা</h3>
+                <p>কাঁচা আনফিল্টার্ড মধুতে প্রাকৃতিক এনজাইম ও পোলেন থাকায় ঝাঁকালে উপরে হালকা ফেনা তৈরি হয় ও মিষ্টি ঘ্রাণ ছড়ায়।</p>
+                <ul class="lab-points">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>হিট-প্রসেসিং না করায় শতভাগ পুষ্টিগুণ অটুট থাকে</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>ডেলিভারিম্যানের সামনেই সিল খুলে ঘ্রাণ পরীক্ষা করুন</span></li>
+                </ul>
+              </div>
+
+              <div class="tab-pane" id="p3">
+                <h3>খাঁটি গরুর দুধের সরের দানাদার ঘি</h3>
+                <p>ঐতিহ্যবাহী মন্থন পদ্ধতিতে তৈরি গাওয়া ঘি হাতের তালুতে নিলেই গলে গিয়ে খাঁটি ঘ্রাণ ছড়ায় — কোনো ডালডা বা পাম অয়েল নেই।</p>
+                <ul class="lab-points">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>১০০% কৃত্রিম রঙ ও ফ্লেভারমুক্ত</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>শিশু ও বয়স্কদের দৈনন্দিন খাবারের জন্য নিরাপদ</span></li>
+                </ul>
+              </div>
+
+              <div class="tab-pane" id="p4">
+                <h3>প্রতিটি ব্যাচের মান যাচাই সনদ</h3>
+                <p>প্রতিটি মৌসুমি ব্যাচ প্যাকিংয়ের আগে ময়েশ্চার ও সুক্রোজ টেস্ট করে কেবল এ-গ্রেড ব্যাচই ফুড-গ্রেড কাচের জারে সিল করা হয়।</p>
+                <ul class="lab-points">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>ভেজাল প্রমাণিত হলে ৭ দিনের মধ্যে ১০০% টাকা ফেরত</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>পরিবহনে জার ভাঙলে সম্পূর্ণ ফ্রি রিপ্লেসমেন্ট</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lab-photo">
+              <img src="../assets/h-dipper.jpg" id="lab-img" alt="বিশুদ্ধতা যাচাই ছবি" />
+              <div class="lab-caption">
+                <span id="lab-cap-text">পানির পরীক্ষা • ব্যাচ #SB-26</span>
+                <strong>ভেরিফাইড</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health Benefits -->
+    <section class="sec" id="benefits" style="padding-top: 8px;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">দৈনন্দিন পুষ্টিগুণ</span>
+          <h2>প্রতিদিন ১ চামচ খাঁটি মধু ও ঘি কেন খাবেন?</h2>
+        </div>
+        <div class="benefit-grid">
+          <article class="b-card reveal">
+            <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>রোগ প্রতিরোধ ক্ষমতা</h3>
+            <p>প্রাকৃতিক অ্যান্টি-অক্সিডেন্ট ও এনজাইম শরীরের ইমিউনিটি বাড়াতে সাহায্য করে।</p>
+          </article>
+          <article class="b-card reveal rd1">
+            <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <h3>সকালের তাৎক্ষণিক এনার্জি</h3>
+            <p>রিফাইন্ড চিনির স্বাস্থ্যকর বিকল্প হিসেবে সারাদিন সতেজ ও কর্মক্ষম রাখে।</p>
+          </article>
+          <article class="b-card reveal rd2">
+            <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3>সর্দি-কাশি ও গলা ব্যথা</h3>
+            <p>আদা বা কুসুম গরম পানির সাথে খাঁটি মধু গলার খুসখুস ভাব দূর করে।</p>
+          </article>
+          <article class="b-card reveal rd3">
+            <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+            <h3>শিশুদের মেধা ও হজম</h3>
+            <p>খাঁটি গাওয়া ঘি ও মধু শিশুদের স্বাভাবিক বৃদ্ধি ও হজমশক্তি ভালো রাখে।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo-Backed Reviews -->
+    <section class="sec" id="reviews" style="background: #f2eadc; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze);">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-tag">ভেরিফাইড ক্রেতা</span>
+          <h2>আমাদের ক্রেতাদের বাস্তব অভিজ্ঞতা</h2>
+        </div>
+        <div class="review-grid">
+          <article class="r-card reveal">
+            <img src="../assets/h-cust1.jpg" alt="ক্রেতার মধুর জার" class="r-photo" />
+            <div class="r-body">
+              <div><div class="r-stars">★★★★★</div><p>“জার খুলেই সুন্দরবনের খাঁটি মধুর ঘ্রাণ পেয়েছি। বাবল-র‍্যাপ প্যাকিং ছিল একদম নিখুঁত, একটুও লিক হয়নি।”</p></div>
+              <div class="r-foot"><strong>ডাঃ ফারজানা রহমান, বনানী</strong><span class="v-badge">ভেরিফাইড</span></div>
+            </div>
+          </article>
+          <article class="r-card reveal rd1">
+            <img src="../assets/h-cust2.jpg" alt="ক্রেতার কম্বো প্যাক" class="r-photo" />
+            <div class="r-body">
+              <div><div class="r-stars">★★★★★</div><p>“মধু আর ঘি কম্বো নিয়েছিলাম। ঘি-এর দানাদার টেক্সচার আর ঘ্রাণ দেখে বাসার সবাই আবার অর্ডার করতে বলেছেন।”</p></div>
+              <div class="r-foot"><strong>শামীমা নাসরিন, চট্টগ্রাম</strong><span class="v-badge">ভেরিফাইড</span></div>
+            </div>
+          </article>
+          <article class="r-card reveal rd2">
+            <img src="../assets/h-cust3.jpg" alt="ক্রেতার রিভিউ" class="r-photo" />
+            <div class="r-body">
+              <div><div class="r-stars">★★★★★</div><p>“পানির পরীক্ষা করে দেখেছি একদম খাঁটি। ১ কেজি ফ্যামিলি প্যাকে ফ্রি ডেলিভারি পেয়ে অনেক সাশ্রয় হয়েছে।”</p></div>
+              <div class="r-foot"><strong>ইমরান হোসেন, খুলনা</strong><span class="v-badge">ভেরিফাইড</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="sec" id="order">
+      <div class="container">
+        <div class="order-shell reveal">
+          <div class="order-head">
+            <div>
+              <h2>পছন্দের কম্বো বা জার বেছে নিয়ে অর্ডার করুন</h2>
+              <p>১ কেজি ফ্যামিলি মধুতে সারাদেশে সম্পূর্ণ ফ্রি ডেলিভারি!</p>
+            </div>
+            <span class="lux-pill" style="margin:0;">৭ দিনের মানি-ব্যাক গ্যারান্টি</span>
+          </div>
+
+          <div class="order-body">
+            <div class="step-h"><span class="step-c">১</span> প্যাকেজ ও পরিমাণ নির্বাচন করুন</div>
+
+            <div class="combo-grid" id="combo-grid">
+              <div class="combo-card" data-id="honey500" data-name="সুন্দরবনের খাঁটি মধু (৫০০ গ্রাম)" data-price="650" data-freeship="0">
+                <div class="c-top">
+                  <img src="../assets/h-hero-jar.jpg" alt="৫০০ গ্রাম মধু" />
+                  <div><strong style="display:block;font-size:15.5px;color:var(--espresso);">খাঁটি মধু — ৫০০ গ্রাম</strong><small style="color:var(--ink-muted);">খলিসা ফুলের কাঁচা মধু</small></div>
+                  <span class="c-radio"></span>
+                </div>
+                <div class="c-foot">
+                  <div class="c-price"><strong class="tnum">650 BDT</strong></div>
+                  <div class="stepper" onclick="event.stopPropagation()">
+                    <button type="button" class="step-btn" data-act="dec" data-id="honey500">−</button>
+                    <span class="step-val tnum" id="q-honey500">1</span>
+                    <button type="button" class="step-btn" data-act="inc" data-id="honey500">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="combo-card active" data-id="combo" data-name="প্রিমিয়াম কম্বো (৫০০g মধু + ৫০০g ঘি)" data-price="1490" data-freeship="0">
+                <span class="c-flag">সেরা ডিল • 210 BDT ছাড়</span>
+                <div class="c-top">
+                  <img src="../assets/h-ghee-jar.jpg" alt="মধু ঘি কম্বো" />
+                  <div><strong style="display:block;font-size:15.5px;color:var(--espresso);">মধু + ঘি কম্বো প্যাক</strong><small style="color:var(--ink-muted);">৫০০g মধু + ৫০০g গাওয়া ঘি</small></div>
+                  <span class="c-radio"></span>
+                </div>
+                <div class="c-foot">
+                  <div class="c-price"><strong class="tnum">1,490 BDT</strong><del class="tnum">1,700 BDT</del></div>
+                  <div class="stepper" onclick="event.stopPropagation()">
+                    <button type="button" class="step-btn" data-act="dec" data-id="combo">−</button>
+                    <span class="step-val tnum" id="q-combo">1</span>
+                    <button type="button" class="step-btn" data-act="inc" data-id="combo">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="combo-card" data-id="honey1kg" data-name="সুন্দরবনের খাঁটি মধু (১ কেজি ফ্যামিলি জার)" data-price="1190" data-freeship="1">
+                <span class="c-flag free">ফ্রি ডেলিভারি</span>
+                <div class="c-top">
+                  <img src="../assets/h-honeycomb.jpg" alt="১ কেজি মধু" />
+                  <div><strong style="display:block;font-size:15.5px;color:var(--espresso);">১ কেজি ফ্যামিলি মধু</strong><small style="color:var(--ink-muted);">সারাদেশে ডেলিভারি চার্জ ফ্রি</small></div>
+                  <span class="c-radio"></span>
+                </div>
+                <div class="c-foot">
+                  <div class="c-price"><strong class="tnum">1,190 BDT</strong><del class="tnum">1,300 BDT</del></div>
+                  <div class="stepper" onclick="event.stopPropagation()">
+                    <button type="button" class="step-btn" data-act="dec" data-id="honey1kg">−</button>
+                    <span class="step-val tnum" id="q-honey1kg">1</span>
+                    <button type="button" class="step-btn" data-act="inc" data-id="honey1kg">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="h-form" novalidate>
+              <div class="checkout-grid">
+                <div>
+                  <div class="step-h"><span class="step-c">২</span> আপনার ডেলিভারি তথ্য দিন</div>
+                  <div class="two-col">
+                    <div class="field" id="hf-name">
+                      <label for="h-name">আপনার নাম <span>*</span></label>
+                      <input type="text" id="h-name" placeholder="যেমন: নুসরাত জাহান" autocomplete="name" />
+                      <div class="err">আপনার নাম লিখুন।</div>
+                    </div>
+                    <div class="field" id="hf-phone">
+                      <label for="h-phone">মোবাইল নাম্বার (১১ ডিজিট) <span>*</span></label>
+                      <input type="tel" id="h-phone" maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel" />
+                      <div class="err">সঠিক ১১ ডিজিটের নাম্বার দিন।</div>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>জেলা নির্বাচন করুন <span>*</span></label>
+                    <button type="button" class="dd-trigger" id="h-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="h-dd-label">ঢাকা (ঢাকার ভেতরে)</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="field" id="hf-addr">
+                    <label for="h-addr">বিস্তারিত ঠিকানা <span>*</span></label>
+                    <textarea id="h-addr" placeholder="বাড়ি/ফ্ল্যাট নং, রোড, এলাকা ও থানা লিখুন"></textarea>
+                    <div class="err">আপনার সম্পূর্ণ ঠিকানা লিখুন।</div>
+                  </div>
+
+                  <div class="field" style="margin-bottom:0;">
+                    <label>ডেলিভারি এলাকা</label>
+                    <div class="zone-grid">
+                      <button type="button" class="zone-btn active" data-fee="60" data-label="ঢাকার ভেতরে"><span>ঢাকার ভেতরে</span><strong class="tnum">60 BDT</strong></button>
+                      <button type="button" class="zone-btn" data-fee="110" data-label="ঢাকার বাইরে"><span>ঢাকার বাইরে</span><strong class="tnum">110 BDT</strong></button>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="summary-card">
+                  <h3>অর্ডার সামারি</h3>
+                  <div class="srow"><span id="hs-item">প্রিমিয়াম কম্বো (৫০০g মধু + ৫০০g ঘি) × 1</span><strong class="tnum" id="hs-sub">1,490 BDT</strong></div>
+                  <div class="srow"><span>ডেলিভারি চার্জ (<span id="hs-zone">ঢাকার ভেতরে</span>)</span><strong class="tnum" id="hs-ship">60 BDT</strong></div>
+                  <div class="stotal"><span>সর্বমোট বিল</span><span class="tnum" id="hs-total">1,550 BDT</span></div>
+
+                  <button type="submit" class="btn btn-gold tnum" style="width:100%; margin-top:16px;" id="hs-btn">
+                    অর্ডার কনফার্ম করুন — 1,550 BDT
+                  </button>
+
+                  <div class="courier-strip">
+                    <span class="c-pill">Steadfast</span>
+                    <span class="c-pill">Pathao</span>
+                    <span class="c-pill">RedX</span>
+                    <span class="c-pill">Cash on Delivery</span>
+                  </div>
+                </aside>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" style="padding-top: 10px;">
+      <div class="container">
+        <div class="sec-head reveal"><span class="sec-tag">প্রশ্নোত্তর</span><h2>সাধারণ প্রশ্ন ও উত্তর</h2></div>
+        <div class="faq-list">
+          <div class="faq-item open reveal">
+            <button type="button" class="faq-btn"><span>খাঁটি মধু কি ঠান্ডায় জমে যায়?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <div class="faq-collapse"><div class="faq-inner"><p>হ্যাঁ, প্রাকৃতিক গ্লুকোজ ও পোলেনের কারণে শীতে বা ফ্রিজে রাখলে খাঁটি মধু জমে যেতে পারে—এটিই বিশুদ্ধতার স্বাভাবিক ধর্ম। রোদে বা কুসুম গরম পানিতে জার রাখলেই আবার তরল হয়ে যায়।</p></div></div>
+          </div>
+          <div class="faq-item reveal rd1">
+            <button type="button" class="faq-btn"><span>পরিবহনে কাচের জার ভেঙে গেলে কী হবে?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <div class="faq-collapse"><div class="faq-inner"><p>আমাদের মাল্টি-লেয়ার বাবল র‍্যাপ থাকায় সাধারণত ভাঙে না; তবুও কোনো কারণে ভেঙে গেলে ছবি পাঠালেই সম্পূর্ণ ফ্রি নতুন জার পাঠানো হবে।</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>মৌ-আর্টিসান — সুন্দরবন খাঁটি ভান্ডার</h4><p>সরাসরি মৌয়ালদের সংগ্রহ করা খাঁটি মধু ও দেশি গাওয়া ঘি। এটি একটি হাই-কনভার্টিং এজেন্সি ল্যান্ডিং পেজ স্যাম্পল।</p></div>
+        <div><h4>যোগাযোগ</h4><a href="tel:01700000000">হটলাইন: 01700-000000</a><a href="https://wa.me/8801700000000" target="_blank" rel="noopener">WhatsApp: 01700-000000</a></div>
+        <div><h4>নিশ্চয়তা</h4><a href="#purity">ল্যাব-টেস্টেড বিশুদ্ধতা</a><a href="#order">৭ দিনের মানি-ব্যাক</a><a href="#order">ক্যাশ অন ডেলিভারি</a></div>
+      </div>
+      <div class="footer-end"><span>© ২০২৬ মৌ-আর্টিসান • সর্বস্বত্ব সংরক্ষিত</span><span>হাই-কনভার্সন ডেমো ০২</span></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801700000000" target="_blank" rel="noopener" class="wa-fab" aria-label="WhatsApp">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div class="mobile-dock">
+    <div><small>মোট পরিশোধযোগ্য</small><strong class="tnum" id="hm-total">1,550 BDT</strong></div>
+    <a href="#order" class="btn btn-gold btn-sm">অর্ডার করুন</a>
+  </div>
+
+  <div class="sheet-bg" id="h-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <h3 style="font-family:'Noto Serif Bengali',serif; font-size:22px; color:var(--espresso); margin-bottom:6px;">ধন্যবাদ! অর্ডারটি গৃহীত হয়েছে</h3>
+      <p style="font-size:13.8px; color:var(--ink-muted);">এটি একটি লাইভ ডেমো প্রিভিউ কনফার্মেশন।</p>
+      <div class="sheet-info" id="h-sheet-info"></div>
+      <button type="button" class="btn btn-gold" style="width:100%;" id="h-sheet-close">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Scroll Reveal */
+      const revEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        revEls.forEach((el) => io.observe(el));
+      } else {
+        revEls.forEach((el) => el.classList.add("in"));
+      }
+
+      /* 2. Hero 4-Photo Switcher */
+      const lImg = document.getElementById("lux-hero-img");
+      const lThumbs = Array.from(document.querySelectorAll(".lthumb"));
+      lThumbs.forEach((b) => {
+        b.addEventListener("click", () => {
+          if (b.classList.contains("active")) return;
+          lThumbs.forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          lImg.classList.add("fading");
+          setTimeout(() => { lImg.src = b.dataset.src; lImg.classList.remove("fading"); }, 160);
+        });
+      });
+
+      /* 3. Photo-Synced Purity Lab Tabs */
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanes = Array.from(document.querySelectorAll(".tab-pane"));
+      const labImg = document.getElementById("lab-img");
+      const labCap = document.getElementById("lab-cap-text");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabPanes.forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+          labImg.classList.add("fading");
+          setTimeout(() => {
+            labImg.src = btn.dataset.img;
+            labCap.textContent = btn.dataset.cap;
+            labImg.classList.remove("fading");
+          }, 150);
+        });
+      });
+
+      /* 4. Checkout & Portaled District Dropdown */
+      const DISTRICTS = [
+        { name: "ঢাকা (ঢাকার ভেতরে)", zone: "ঢাকার ভেতরে", fee: 60 },
+        { name: "সাভার / গাজীপুর / নারায়ণগঞ্জ", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "চট্টগ্রাম", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "সিলেট", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "রাজশাহী", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "খুলনা", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "বরিশাল", zone: "ঢাকার বাইরে", fee: 110 },
+        { name: "কুমিল্লা", zone: "ঢাকার বাইরে", fee: 110 }
+      ];
+
+      const state = { id: "combo", fee: 60, zone: "ঢাকার ভেতরে", district: DISTRICTS[0].name, qty: { honey500: 1, combo: 1, honey1kg: 1 } };
+      const cards = Array.from(document.querySelectorAll(".combo-card"));
+      const zoneBtns = Array.from(document.querySelectorAll(".zone-btn"));
+      const fmt = (n) => n.toLocaleString("en-US") + " BDT";
+
+      function sync(animate) {
+        const c = cards.find((x) => x.dataset.id === state.id);
+        const q = state.qty[state.id];
+        const sub = Number(c.dataset.price) * q;
+        const ship = c.dataset.freeship === "1" ? 0 : state.fee;
+        const tot = sub + ship;
+
+        document.getElementById("hs-item").textContent = c.dataset.name + " × " + q;
+        document.getElementById("hs-sub").textContent = fmt(sub);
+        document.getElementById("hs-zone").textContent = ship === 0 ? "ফ্রি ডেলিভারি" : state.zone;
+        document.getElementById("hs-ship").textContent = ship === 0 ? "0 BDT (ফ্রি)" : fmt(ship);
+        const tEl = document.getElementById("hs-total");
+        tEl.textContent = fmt(tot);
+        if (animate) { tEl.classList.remove("bump"); void tEl.offsetWidth; tEl.classList.add("bump"); }
+        document.getElementById("hm-total").textContent = fmt(tot);
+        document.getElementById("hs-btn").textContent = "অর্ডার কনফার্ম করুন — " + fmt(tot);
+      }
+
+      function setZone(fee, label) {
+        state.fee = fee;
+        state.zone = label;
+        zoneBtns.forEach((z) => z.classList.toggle("active", Number(z.dataset.fee) === fee));
+        sync(true);
+      }
+
+      cards.forEach((c) => {
+        c.addEventListener("click", () => {
+          cards.forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          state.id = c.dataset.id;
+          sync(true);
+        });
+      });
+
+      document.querySelectorAll(".step-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.id;
+          if (b.dataset.act === "inc" && state.qty[id] < 10) state.qty[id]++;
+          if (b.dataset.act === "dec" && state.qty[id] > 1) state.qty[id]--;
+          document.getElementById("q-" + id).textContent = state.qty[id];
+          cards.forEach((x) => x.classList.toggle("active", x.dataset.id === id));
+          state.id = id;
+          sync(true);
+        });
+      });
+
+      zoneBtns.forEach((z) => z.addEventListener("click", () => setZone(Number(z.dataset.fee), z.dataset.label)));
+
+      const trigger = document.getElementById("h-dd-trigger");
+      const portal = document.createElement("div");
+      portal.className = "dd-portal";
+      portal.innerHTML = `<input type="text" class="dd-search" placeholder="জেলা খুঁজুন..." /><div class="dd-list"></div>`;
+      document.body.appendChild(portal);
+      const searchIn = portal.querySelector(".dd-search");
+      const listEl = portal.querySelector(".dd-list");
+
+      function renderDD(q) {
+        listEl.innerHTML = "";
+        DISTRICTS.filter((d) => d.name.includes((q || "").trim())).forEach((d) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "dd-opt" + (d.name === state.district ? " selected" : "");
+          b.innerHTML = `<span>${d.name}</span><small class="tnum">${d.fee} BDT</small>`;
+          b.addEventListener("click", () => {
+            state.district = d.name;
+            document.getElementById("h-dd-label").textContent = d.name;
+            setZone(d.fee, d.zone);
+            closeDD();
+          });
+          listEl.appendChild(b);
+        });
+      }
+      function placeDD() {
+        const r = trigger.getBoundingClientRect();
+        const h = 264;
+        portal.style.width = r.width + "px";
+        portal.style.left = r.left + "px";
+        portal.style.top = (window.innerHeight - r.bottom < h && r.top > h) ? (r.top - h - 6) + "px" : (r.bottom + 6) + "px";
+      }
+      function openDD() { renderDD(""); searchIn.value = ""; portal.classList.add("open"); trigger.classList.add("open"); trigger.setAttribute("aria-expanded", "true"); placeDD(); searchIn.focus(); }
+      function closeDD() { portal.classList.remove("open"); trigger.classList.remove("open"); trigger.setAttribute("aria-expanded", "false"); }
+
+      trigger.addEventListener("click", (e) => { e.stopPropagation(); portal.classList.contains("open") ? closeDD() : openDD(); });
+      searchIn.addEventListener("input", () => renderDD(searchIn.value));
+      document.addEventListener("click", (e) => { if (!portal.contains(e.target) && e.target !== trigger) closeDD(); });
+      window.addEventListener("scroll", () => { if (portal.classList.contains("open")) placeDD(); }, { passive: true });
+      window.addEventListener("resize", () => { if (portal.classList.contains("open")) placeDD(); });
+
+      document.querySelectorAll(".faq-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+
+      const phoneEl = document.getElementById("h-phone");
+      phoneEl.addEventListener("input", () => { phoneEl.value = phoneEl.value.replace(/\D/g, "").slice(0, 11); });
+
+      document.getElementById("h-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("h-name").value.trim();
+        const phone = phoneEl.value.trim();
+        const addr = document.getElementById("h-addr").value.trim();
+        let ok = true;
+        document.getElementById("hf-name").classList.toggle("invalid", name.length < 2);
+        if (name.length < 2) ok = false;
+        const pOk = /^01[3-9]\d{8}$/.test(phone);
+        document.getElementById("hf-phone").classList.toggle("invalid", !pOk);
+        if (!pOk) ok = false;
+        document.getElementById("hf-addr").classList.toggle("invalid", addr.length < 5);
+        if (addr.length < 5) ok = false;
+        if (!ok) return;
+
+        const c = cards.find((x) => x.dataset.id === state.id);
+        const q = state.qty[state.id];
+        const ship = c.dataset.freeship === "1" ? 0 : state.fee;
+        const tot = Number(c.dataset.price) * q + ship;
+        document.getElementById("h-sheet-info").innerHTML =
+          `<strong>ক্রেতা:</strong> ${name}<br>` +
+          `<strong>মোবাইল:</strong> <span class="tnum">${phone}</span><br>` +
+          `<strong>ঠিকানা:</strong> ${state.district}, ${addr}<br>` +
+          `<strong>প্যাকেজ:</strong> ${c.dataset.name} × ${q}<br>` +
+          `<strong>ডেলিভারি:</strong> ${ship === 0 ? "ফ্রি (0 BDT)" : state.zone + " (" + fmt(ship) + ")"}<br>` +
+          `<strong>সর্বমোট বিল:</strong> <span class="tnum">${fmt(tot)}</span>`;
+        document.getElementById("h-sheet").classList.add("open");
+      });
+
+      document.getElementById("h-sheet-close").addEventListener("click", () => document.getElementById("h-sheet").classList.remove("open"));
+      document.getElementById("h-sheet").addEventListener("click", (e) => { if (e.target.id === "h-sheet") e.target.classList.remove("open"); });
+
+      sync(false);
+    })();
+  </script>
+</body>
+</html>
