@@ -1008,17 +1008,9 @@
                     </div>
                   </div>
 
-                  <div class="field">
-                    <label>জেলা নির্বাচন করুন <span>*</span></label>
-                    <button type="button" class="dd-trigger" id="h-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
-                      <span id="h-dd-label">ঢাকা (ঢাকার ভেতরে)</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                  </div>
-
                   <div class="field" id="hf-addr">
-                    <label for="h-addr">বিস্তারিত ঠিকানা <span>*</span></label>
-                    <textarea id="h-addr" placeholder="বাড়ি/ফ্ল্যাট নং, রোড, এলাকা ও থানা লিখুন"></textarea>
+                    <label for="h-addr">সম্পূর্ণ ঠিকানা <span>*</span></label>
+                    <textarea id="h-addr" placeholder="বাড়ি/ফ্ল্যাট নং, রোড, এলাকা, থানা ও জেলা লিখুন"></textarea>
                     <div class="err">আপনার সম্পূর্ণ ঠিকানা লিখুন।</div>
                   </div>
 
@@ -1150,19 +1142,8 @@
         });
       });
 
-      /* 4. Checkout & Portaled District Dropdown */
-      const DISTRICTS = [
-        { name: "ঢাকা (ঢাকার ভেতরে)", zone: "ঢাকার ভেতরে", fee: 60 },
-        { name: "সাভার / গাজীপুর / নারায়ণগঞ্জ", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "চট্টগ্রাম", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "সিলেট", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "রাজশাহী", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "খুলনা", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "বরিশাল", zone: "ঢাকার বাইরে", fee: 110 },
-        { name: "কুমিল্লা", zone: "ঢাকার বাইরে", fee: 110 }
-      ];
-
-      const state = { id: "combo", fee: 60, zone: "ঢাকার ভেতরে", district: DISTRICTS[0].name, qty: { honey500: 1, combo: 1, honey1kg: 1 } };
+      /* 4. Checkout State */
+      const state = { id: "combo", fee: 60, zone: "ঢাকার ভেতরে", qty: { honey500: 1, combo: 1, honey1kg: 1 } };
       const cards = Array.from(document.querySelectorAll(".combo-card"));
       const zoneBtns = Array.from(document.querySelectorAll(".zone-btn"));
       const fmt = (n) => n.toLocaleString("en-US") + " BDT";
@@ -1215,46 +1196,6 @@
 
       zoneBtns.forEach((z) => z.addEventListener("click", () => setZone(Number(z.dataset.fee), z.dataset.label)));
 
-      const trigger = document.getElementById("h-dd-trigger");
-      const portal = document.createElement("div");
-      portal.className = "dd-portal";
-      portal.innerHTML = `<input type="text" class="dd-search" placeholder="জেলা খুঁজুন..." /><div class="dd-list"></div>`;
-      document.body.appendChild(portal);
-      const searchIn = portal.querySelector(".dd-search");
-      const listEl = portal.querySelector(".dd-list");
-
-      function renderDD(q) {
-        listEl.innerHTML = "";
-        DISTRICTS.filter((d) => d.name.includes((q || "").trim())).forEach((d) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "dd-opt" + (d.name === state.district ? " selected" : "");
-          b.innerHTML = `<span>${d.name}</span><small class="tnum">${d.fee} BDT</small>`;
-          b.addEventListener("click", () => {
-            state.district = d.name;
-            document.getElementById("h-dd-label").textContent = d.name;
-            setZone(d.fee, d.zone);
-            closeDD();
-          });
-          listEl.appendChild(b);
-        });
-      }
-      function placeDD() {
-        const r = trigger.getBoundingClientRect();
-        const h = 264;
-        portal.style.width = r.width + "px";
-        portal.style.left = r.left + "px";
-        portal.style.top = (window.innerHeight - r.bottom < h && r.top > h) ? (r.top - h - 6) + "px" : (r.bottom + 6) + "px";
-      }
-      function openDD() { renderDD(""); searchIn.value = ""; portal.classList.add("open"); trigger.classList.add("open"); trigger.setAttribute("aria-expanded", "true"); placeDD(); searchIn.focus(); }
-      function closeDD() { portal.classList.remove("open"); trigger.classList.remove("open"); trigger.setAttribute("aria-expanded", "false"); }
-
-      trigger.addEventListener("click", (e) => { e.stopPropagation(); portal.classList.contains("open") ? closeDD() : openDD(); });
-      searchIn.addEventListener("input", () => renderDD(searchIn.value));
-      document.addEventListener("click", (e) => { if (!portal.contains(e.target) && e.target !== trigger) closeDD(); });
-      window.addEventListener("scroll", () => { if (portal.classList.contains("open")) placeDD(); }, { passive: true });
-      window.addEventListener("resize", () => { if (portal.classList.contains("open")) placeDD(); });
-
       document.querySelectorAll(".faq-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
 
       const phoneEl = document.getElementById("h-phone");
@@ -1282,7 +1223,7 @@
         document.getElementById("h-sheet-info").innerHTML =
           `<strong>ক্রেতা:</strong> ${name}<br>` +
           `<strong>মোবাইল:</strong> <span class="tnum">${phone}</span><br>` +
-          `<strong>ঠিকানা:</strong> ${state.district}, ${addr}<br>` +
+          `<strong>ঠিকানা:</strong> ${addr} (${state.zone})<br>` +
           `<strong>প্যাকেজ:</strong> ${c.dataset.name} × ${q}<br>` +
           `<strong>ডেলিভারি:</strong> ${ship === 0 ? "ফ্রি (0 BDT)" : state.zone + " (" + fmt(ship) + ")"}<br>` +
           `<strong>সর্বমোট বিল:</strong> <span class="tnum">${fmt(tot)}</span>`;
