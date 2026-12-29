@@ -20,7 +20,7 @@
       padding: 46px 20px 64px;
       line-height: 1.65;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
     .hero { text-align: center; margin-bottom: 42px; }
     .kicker {
       display: inline-block;
@@ -36,7 +36,7 @@
     }
     h1 { font-family: "Noto Serif Bengali", serif; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.24; margin-bottom: 10px; }
     .hero p { color: #94a3b8; font-size: 16px; max-width: 650px; margin: 0 auto; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .card {
       background: rgba(17, 24, 39, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.11);
@@ -62,13 +62,16 @@
     .tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .tag.green { background: rgba(21, 98, 65, 0.35); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.3); }
     .tag.gold { background: rgba(200, 126, 22, 0.25); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.3); }
+    .tag.clay { background: rgba(194, 89, 14, 0.35); color: #fed7aa; border: 1px solid rgba(254, 215, 170, 0.35); }
     h2 { font-family: "Noto Serif Bengali", serif; font-size: 22px; color: #fff; }
     .body p { font-size: 14.5px; color: #cbd5e1; }
     .specs { list-style: none; display: grid; gap: 6px; margin: 4px 0 10px; flex: 1; font-size: 13.5px; color: #94a3b8; }
     .cta { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
     .cta.orange { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
     .cta.gold { background: linear-gradient(135deg, #f0b43c, #c87e16); color: #120b06; }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .cta.clay { background: linear-gradient(135deg, #df6f1a, #572317); color: #fff; }
+    @media (max-width: 1020px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -76,7 +79,7 @@
     <div class="hero">
       <div class="kicker">BANGLADESH HIGH-CONVERSION E-COMMERCE DEMOS</div>
       <h1>বাংলাদেশের সেরা মানের ল্যান্ডিং পেজ স্যাম্পল</h1>
-      <p>মাল্টি-ফটো গ্যালারি, স্মুথ স্ক্রল এনিমেশন, ট্রাস্ট-বিল্ডিং স্টোরিটেলিং এবং ফাস্ট ওয়ান-পেজ চেকআউটসহ দুটি সম্পূর্ণ ভিন্ন স্টাইলের ডেমো।</p>
+      <p>মাল্টি-ফটো গ্যালারি, স্মুথ স্ক্রল এনিমেশন, ট্রাস্ট-বিল্ডিং স্টোরিটেলিং এবং সহজ ৩-ফিল্ড চেকআউটসহ তিনটি সম্পূর্ণ ভিন্ন স্টাইলের ডেমো।</p>
     </div>
 
     <div class="grid">
@@ -115,10 +118,31 @@
           <p>ডার্ক লাক্সারি হিরো গ্যালারি, স্ক্রলিং পিউরিটি টিকার, ৪-ট্যাব ফটো-সিঙ্কড বিশুদ্ধতা ল্যাব, ফটো-ব্যাকড ক্রেতা রিভিউ ও অটো ফ্রি-ডেলিভারি কম্বো চেকআউট।</p>
           <ul class="specs">
             <li>✔ ট্যাব বদলালেই ছবি ও ল্যাব টেস্ট স্মুথলি ক্রসফেড হয়</li>
-            <li>✔ ১ কেজি প্যাকে অটো ফ্রি ডেলিভারি ক্যালকুলেশন</li>
+            <li>✔ সহজ ৩-ফিল্ড চেকআউট + ১ কেজি প্যাকে ফ্রি ডেলিভারি</li>
             <li>✔ ১০০% রেসপন্সিভ ডেস্কটপ + মোবাইল স্টিকি অর্ডার ডক</li>
           </ul>
           <a href="honey-ghee-landing/index.html" class="cta gold">লাইভ ডেমো দেখুন →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="collage">
+          <img src="assets/g-hero-patali.jpg" alt="যশোরী মিঠাই খেজুরের গুড়" />
+          <div class="collage-side">
+            <img src="assets/g-jhola.jpg" alt="ঝোলা গুড় ও ভাপা পিঠা" />
+            <img src="assets/g-hero-patali.jpg" alt="দানাদার পাটালি" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="tag clay">স্যাম্পল ০৩ • শীতকালীন সিজনাল</span>
+          <h2>যশোরী মিঠাই — খাঁটি খেজুরের গুড় ও পাটালি</h2>
+          <p>শীতের উষ্ণ টেরাকোটা ও ক্যারামেল থিম। দানাদার পাটালি, ঝোলা গুড় ও শীতের কম্বো প্যাক, চিনিমুক্ত তুলনা ও ৪-ধাপ তৈরির প্রক্রিয়া।</p>
+          <ul class="specs">
+            <li>✔ কাস্টম ফুড ফটোগ্রাফি (ভাপা-চিতই পিঠা ও পাটালি)</li>
+            <li>✔ সহজ ৩-ফিল্ড চেকআউট (নাম, নাম্বার, ঠিকানা)</li>
+            <li>✔ মোবাইলে কমপ্যাক্ট সোয়াইপেবল কার্ড ও স্টিকি অর্ডার ডক</li>
+          </ul>
+          <a href="gur-landing/index.html" class="cta clay">লাইভ ডেমো দেখুন →</a>
         </div>
       </article>
     </div>
